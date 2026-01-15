@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RailEase - Register</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .auth-container {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 50%, #90caf9 100%);
+      padding: 20px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="auth-container">
+    <div class="auth-box">
+      <h1 class="auth-title">Register</h1>
+
+      <div id="alert-message-register" class="alert"></div>
+
+      <form onsubmit="handleRegister(event)">
+        <div class="form-group">
+          <label for="reg-username">Username</label>
+          <input type="text" id="reg-username" placeholder="Letters only, min 6 chars" required>
+          <div class="error-message"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-password">Password</label>
+          <input type="password" id="reg-password" placeholder="Min 8 chars, special char, number, uppercase" required>
+          <div class="error-message"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-confirm-password">Confirm Password</label>
+          <input type="password" id="reg-confirm-password" placeholder="Confirm password" required>
+          <div class="error-message"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-email">Email</label>
+          <input type="email" id="reg-email" placeholder="example@gmail.com" required>
+          <div class="error-message"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-mobile">Mobile Number</label>
+          <input type="tel" id="reg-mobile" placeholder="10 digit mobile number" maxlength="10" required>
+          <div class="error-message"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-aadhar">Aadhar Number</label>
+          <input type="text" id="reg-aadhar" placeholder="12 digit Aadhar number" maxlength="12" required
+            oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+          <div class="error-message"></div>
+          <button type="button" class="btn btn-secondary" onclick="toggleAadharMask()"
+            style="width: auto; margin-top: 10px;">Show/Hide Aadhar</button>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Register</button>
+      </form>
+
+      <div class="auth-toggle">
+        Already have an account? <a href="index.html">Login here</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/validation.js"></script>
+  <script>
+    let aadharMasked = true;
+    let actualAadharValue = ''; // Store the actual Aadhaar value
+
+    function toggleAadharMask() {
+      const aadharInput = document.getElementById('reg-aadhar');
+      if (!aadharInput) return;
+
+      aadharMasked = !aadharMasked;
+
+      // Update display immediately if not focused
+      if (document.activeElement !== aadharInput) {
+        if (aadharMasked) {
+          maskAadharDisplay(aadharInput);
+        } else {
+          aadharInput.value = actualAadharValue;
+        }
+      } else {
+        // If focused, we usually show raw value. 
+        // If user clicked Hide, maybe they Want it hidden even if focused?
+        // Let's stick to "Focus = Raw" for editing.
+        // But if they explicitly clicked toggle, we should probably toggle the view.
+        if (aadharMasked) {
+          maskAadharDisplay(aadharInput);
+        } else {
+          aadharInput.value = actualAadharValue;
+        }
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const aadharInput = document.getElementById('reg-aadhar');
+      if (aadharInput) {
+        // Store raw value on input, but don't force mask while typing
+        aadharInput.addEventListener('input', function (e) {
+          // Remove spaces/formatting if pasted
+          let value = e.target.value.replace(/XXXX/g, '').replace(/\s+/g, '');
+
+          // If we had a partial mask leftovers (unlikely if we manage focus right) get last chars
+          // But simplest is: trust what user types here is meant to be the value.
+
+          actualAadharValue = value;
+          // Don't format input value here to avoid jumping cursor
+        });
+
+        // Show raw value on focus
+        aadharInput.addEventListener('focus', function (e) {
+          e.target.value = actualAadharValue;
+        });
+
+        // Mask on blur if enabled
+        aadharInput.addEventListener('blur', function (e) {
+          if (aadharMasked) {
+            maskAadharDisplay(e.target);
+          }
+        });
+      }
+    });
+
+    function maskAadharDisplay(inputElement) {
+      if (!actualAadharValue) return;
+
+      if (actualAadharValue.length > 4) {
+        const last4 = actualAadharValue.slice(-4);
+        inputElement.value = 'XXXXXXXX' + last4;
+      } else {
+        // Not long enough to mask properly, just show it or keep it?
+        // standard: show what we have
+        inputElement.value = actualAadharValue;
+      }
+    }
+
+    function handleRegister(event) {
+      event.preventDefault();
+      clearAllErrors('registerForm');
+
+      const username = document.getElementById('reg-username').value;
+      const password = document.getElementById('reg-password').value;
+      const confirmPassword = document.getElementById('reg-confirm-password').value;
+      const email = document.getElementById('reg-email').value;
+      const mobile = document.getElementById('reg-mobile').value;
+      const aadharInput = document.getElementById('reg-aadhar');
+      // Use the stored actual value
+      const aadhar = actualAadharValue || aadharInput.value.replace(/\s/g, '').replace(/XXXX/g, '');
+
+      // Validate Username
+      const usernameVal = Validations.validateUsername(username);
+      if (!usernameVal.valid) {
+        showFieldError('reg-username', usernameVal.message);
+        return;
+      }
+
+      // Check if username already exists
+      if (Storage.getUser(username)) {
+        showFieldError('reg-username', 'Username already exists');
+        return;
+      }
+
+      // Validate Password
+      const passwordVal = Validations.validatePassword(password);
+      if (!passwordVal.valid) {
+        showFieldError('reg-password', passwordVal.message);
+        return;
+      }
+
+      // Validate Confirm Password
+      const confirmVal = Validations.validateConfirmPassword(password, confirmPassword);
+      if (!confirmVal.valid) {
+        showFieldError('reg-confirm-password', confirmVal.message);
+        return;
+      }
+
+      // Validate Email
+      const emailVal = Validations.validateEmail(email);
+      if (!emailVal.valid) {
+        showFieldError('reg-email', emailVal.message);
+        return;
+      }
+
+      // Validate Mobile
+      const mobileVal = Validations.validateMobile(mobile);
+      if (!mobileVal.valid) {
+        showFieldError('reg-mobile', mobileVal.message);
+        return;
+      }
+
+      // Validate Aadhar
+      if (!aadhar || aadhar.length === 0) {
+        showFieldError('reg-aadhar', 'Aadhaar number is required');
+        return;
+      }
+
+      const aadharVal = Validations.validateAadhar(aadhar);
+      if (!aadharVal.valid) {
+        showFieldError('reg-aadhar', aadharVal.message);
+        return;
+      }
+
+      // Create new user (always as customer)
+      // Use the actual Aadhaar value
+      const newUser = {
+        userId: generateId('USER'),
+        username: username,
+        password: password,
+        email: email,
+        mobile: mobile,
+        aadhar: aadhar,
+        role: 'customer',
+        registeredDate: new Date().toISOString()
+      };
+
+      Storage.saveUser(newUser);
+      showAlert('Registration successful! Please login.', 'success', 'alert-message-register');
+
+      setTimeout(() => {
+        window.location.href = 'index.html';
+      }, 1500);
+    }
+  </script>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2026 RailEase. All rights reserved. | Designed & Developed with care.</p>
+  </footer>
+</body>
+
+</html>

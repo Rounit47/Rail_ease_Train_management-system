@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RailEase - Home</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar" style="position: sticky; top: 0; z-index: 1000;">
+    <div class="navbar-brand">🚂 RailEase</div>
+    <ul class="navbar-menu">
+      <li><a href="#" onclick="scrollToSection('hero'); return false;">Home</a></li>
+      <li><a href="#" onclick="openSearchModal(); return false;">Search Trains</a></li>
+      <li><a href="#" onclick="scrollToSection('about-section'); return false;">About Us</a></li>
+      <li><a href="index.html" class="btn btn-primary" style="padding: 8px 20px; color: white;">Login</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero-section">
+    <div class="hero-title">🚂 RailEase</div>
+    <div class="hero-subtitle">Book your train tickets easily and securely</div>
+    <div class="hero-buttons">
+      <button class="hero-btn" onclick="openSearchModal()">Search Trains</button>
+      <button class="hero-btn hero-btn-secondary" onclick="window.location.href='index.html'">Login to Book</button>
+    </div>
+
+    <!-- Quick Stats -->
+    <div
+      style="margin-top: 60px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; max-width: 800px; margin-left: auto; margin-right: auto;">
+      <div style="text-align: center;">
+        <div style="font-size: 36px; font-weight: bold; margin-bottom: 5px;" id="total-trains-count">50+</div>
+        <div style="font-size: 14px; opacity: 0.9;">Trains Available</div>
+      </div>
+      <div style="text-align: center;">
+        <div style="font-size: 36px; font-weight: bold; margin-bottom: 5px;" id="total-stations-count">50+</div>
+        <div style="font-size: 14px; opacity: 0.9;">Stations</div>
+      </div>
+      <div style="text-align: center;">
+        <div style="font-size: 36px; font-weight: bold; margin-bottom: 5px;">24/7</div>
+        <div style="font-size: 14px; opacity: 0.9;">Support</div>
+      </div>
+      <div style="text-align: center;">
+        <div style="font-size: 36px; font-weight: bold; margin-bottom: 5px;">100%</div>
+        <div style="font-size: 14px; opacity: 0.9;">Secure</div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- About Us Section -->
+  <section id="about-section" style="padding: 60px 20px; background-color: var(--primary-dark);">
+    <div style="max-width: 1000px; margin: 20px auto; text-align: center;">
+      <h2 style="font-size: 36px; color: var(--accent-color); margin-bottom: 30px;">About Us</h2>
+      <p style="font-size: 18px; color: var(--text-secondary); line-height: 1.8; margin-bottom: 20px;">
+        RailEase is dedicated to making your travel experience seamless and hassle-free.
+        With our state-of-the-art booking platform, you can find trains, check seat availability,
+        and book tickets in just a few clicks. We partner with Indian Railways to provide up-to-date
+        information and secure booking services.
+      </p>
+      <p style="font-size: 18px; color: var(--text-secondary); line-height: 1.8;">
+        Our mission is to simplify train travel for everyone. Whether you are a daily commuter
+        or planning a vacation, we are here to help you reach your destination comfortably.
+      </p>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section">
+    <h2 style="text-align: center; font-size: 36px; color: var(--accent-color); margin-bottom: 20px;">Why Choose Us?
+    </h2>
+    <p style="text-align: center; color: var(--text-secondary); font-size: 18px; margin-bottom: 40px;">
+      Experience seamless train booking with our modern platform
+    </p>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🔍</div>
+        <div class="feature-title">Easy Search</div>
+        <div class="feature-description">
+          Search for trains quickly with our intuitive search interface. Find available seats and book in minutes.
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🎫</div>
+        <div class="feature-title">Quick Booking</div>
+        <div class="feature-description">
+          Book your tickets in just a few clicks. Select your preferred class and complete your booking instantly.
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📱</div>
+        <div class="feature-title">Manage Tickets</div>
+        <div class="feature-description">
+          View, filter, and manage all your bookings from one place. Track your travel history effortlessly.
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <div class="feature-title">Secure & Safe</div>
+        <div class="feature-description">
+          Your data is protected with advanced security measures. Book with confidence and peace of mind.
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <div class="feature-title">Fast & Reliable</div>
+        <div class="feature-description">
+          Lightning-fast booking process with real-time seat availability. Get instant confirmations.
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">💳</div>
+        <div class="feature-title">Multiple Classes</div>
+        <div class="feature-description">
+          Choose from First Class, AC Tier 1, AC Tier 2, and more. Find the perfect option for your journey.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Search Modal -->
+  <div id="searchModal" class="auth-modal">
+    <div class="auth-modal-content" style="max-width: 800px; width: 90%;">
+      <button class="close-modal" onclick="closeSearchModal()">&times;</button>
+      <div id="searchModalBody">
+        <h2 class="auth-title">Search Trains</h2>
+        <form onsubmit="handlePublicSearch(event)">
+          <div class="form-two-column">
+            <div class="form-group" style="position: relative;">
+              <label for="public-search-from">From</label>
+              <input type="text" id="public-search-from" placeholder="Enter origin station" required
+                oninput="showStationSuggestions(this, 'public-from-suggestions')" autocomplete="off">
+              <div id="public-from-suggestions" class="station-suggestions"></div>
+            </div>
+            <div class="form-group" style="position: relative;">
+              <label for="public-search-to">To</label>
+              <input type="text" id="public-search-to" placeholder="Enter destination station" required
+                oninput="showStationSuggestions(this, 'public-to-suggestions')" autocomplete="off">
+              <div id="public-to-suggestions" class="station-suggestions"></div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="public-search-date">Travel Date</label>
+            <input type="date" id="public-search-date" required>
+          </div>
+          <button type="submit" class="btn btn-primary">Search Trains</button>
+        </form>
+        <div id="public-search-results" style="margin-top: 30px; max-height: 300px; overflow-y: auto;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="auth-modal">
+    <div class="auth-modal-content">
+      <button class="close-modal" onclick="closeAuthModal()">&times;</button>
+      <div id="authModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2026 RailEase. All rights reserved. | Designed & Developed with care.</p>
+  </footer>
+
+  <script src="js/validation.js"></script>
+  <script>
+    // Initialize demo accounts on first load
+    window.addEventListener('DOMContentLoaded', function () {
+      initializeDemoAccounts();
+      updateHomePageStats();
+
+      const today = new Date().toISOString().split('T')[0];
+      const dateInput = document.getElementById('public-search-date');
+      if (dateInput) dateInput.min = today;
+    });
+
+    function updateHomePageStats() {
+      try {
+        const trains = Storage.getAllTrains();
+        const stations = new Set();
+        trains.forEach(train => {
+          stations.add(train.from);
+          stations.add(train.to);
+        });
+        document.getElementById('total-trains-count').textContent = trains.length + '+';
+        document.getElementById('total-stations-count').textContent = stations.size + '+';
+      } catch (e) {
+        console.error('Error updating stats:', e);
+      }
+    }
+
+    function initializeDemoAccounts() {
+      const existingUsers = JSON.parse(localStorage.getItem('users') || '[]');
+
+      // Only add if no users exist
+      if (existingUsers.length === 0) {
+        const demoAdmin = {
+          userId: generateId('ADMIN'),
+          username: 'admin',
+          password: 'Admin@123',
+          email: 'admin@trainbooking.com',
+          mobile: '9876543210',
+          aadhar: '123456789012',
+          role: 'admin',
+          registeredDate: new Date().toISOString()
+        };
+
+        const demoCustomer = {
+          userId: generateId('USER'),
+          username: 'johndoe',
+          password: 'Password@123',
+          email: 'john@example.com',
+          mobile: '9123456789',
+          aadhar: '123456789012',
+          role: 'customer',
+          registeredDate: new Date().toISOString()
+        };
+
+        Storage.saveUser(demoAdmin);
+        Storage.saveUser(demoCustomer);
+      }
+    }
+
+    // --- Search & Navigation Logic ---
+    const STATIONS = [
+      "New Delhi", "Delhi", "Mumbai Central", "Mumbai", "Bangalore", "Chennai",
+      "Kolkata", "Howrah", "Hyderabad", "Pune", "Ahmedabad", "Lucknow",
+      "Bhopal", "Goa", "Mangalore", "Mysore", "Ranchi", "Chandigarh"
+    ];
+
+    function scrollToSection(id) {
+      const element = document.getElementById(id);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function showStationSuggestions(input, suggestionsId) {
+      const value = input.value.toLowerCase().trim();
+      const suggestionsDiv = document.getElementById(suggestionsId);
+
+      if (!value) {
+        suggestionsDiv.classList.remove('show');
+        return;
+      }
+
+      const filtered = STATIONS.filter(station =>
+        station.toLowerCase().includes(value)
+      ).slice(0, 8);
+
+      if (filtered.length === 0) {
+        suggestionsDiv.classList.remove('show');
+        return;
+      }
+
+      suggestionsDiv.innerHTML = filtered.map(station =>
+        `<div class="station-suggestion-item" onclick="selectStation('${station}', '${input.id}', '${suggestionsId}')">${station}</div>`
+      ).join('');
+
+      suggestionsDiv.classList.add('show');
+    }
+
+    function selectStation(station, inputId, suggestionsId) {
+      document.getElementById(inputId).value = station;
+      document.getElementById(suggestionsId).classList.remove('show');
+    }
+
+    // Close suggestions when clicking outside
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.form-group[style*="position: relative"]')) {
+        document.querySelectorAll('.station-suggestions').forEach(s => {
+          s.classList.remove('show');
+        });
+      }
+    });
+
+    function handlePublicSearch(event) {
+      event.preventDefault();
+
+      const from = document.getElementById('public-search-from').value.trim();
+      const to = document.getElementById('public-search-to').value.trim();
+      const date = document.getElementById('public-search-date').value;
+
+      if (!from || !to || !date) {
+        alert("Please fill all fields");
+        return;
+      }
+
+      const trains = Storage.getAllTrains();
+
+      // Simple filter (case insensitive)
+      const matchingTrains = trains.filter(t =>
+        (t.from.toLowerCase().includes(from.toLowerCase()) || from.toLowerCase().includes(t.from.toLowerCase())) &&
+        (t.to.toLowerCase().includes(to.toLowerCase()) || to.toLowerCase().includes(t.to.toLowerCase()))
+      );
+
+      displayPublicResults(matchingTrains, date);
+    }
+
+    function displayPublicResults(trains, date) {
+      const container = document.getElementById('public-search-results');
+
+      if (trains.length === 0) {
+        container.innerHTML = `
+          <div class="card" style="text-align: center; color: var(--text-secondary);">
+            <h3>No trains found for this route.</h3>
+            <p>Try major stations like New Delhi, Mumbai Central, Bangalore, Chennai, Kolkata.</p>
+          </div>
+        `;
+        return;
+      }
+
+      let html = `<h3 style="margin-bottom: 20px; color: var(--text-primary);">Available Trains (${trains.length})</h3>`;
+
+      trains.forEach(train => {
+        const seats = train.seats || train.numberOfSeats || 'N/A';
+        html += `
+          <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+              <div>
+                <div style="font-size: 20px; font-weight: bold; color: var(--accent-color);">${train.name}</div>
+                <div style="color: var(--text-secondary);">${train.from} → ${train.to}</div>
+                <div style="font-size: 12px; color: var(--text-secondary); margin-top: 5px;">
+                  Train ID: ${train.trainId} | Owner: ${train.owner || 'Indian Railways'}
+                </div>
+              </div>
+              
+              <div style="text-align: right;">
+                 <div style="margin-bottom: 10px; font-weight: bold;">
+                   Total Seats: ${seats}
+                 </div>
+                 <button class="btn btn-primary" onclick="proceedToBook()">Book Ticket</button>
+              </div>
+            </div>
+            
+            ${train.classes ? `
+            <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--border-color);">
+              <div style="font-size: 14px; font-weight: bold; margin-bottom: 5px;">Availability:</div>
+              <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                ${Object.entries(train.classes).map(([cls, count]) => `
+                  <span style="padding: 5px 10px; background-color: var(--tertiary-dark); border-radius: 4px; font-size: 12px;">
+                    ${cls}: <strong>${count}</strong>
+                  </span>
+                `).join('')}
+              </div>
+            </div>
+            ` : ''}
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function proceedToBook() {
+      const user = Storage.getCurrentUser();
+      if (user) {
+        if (user.role === 'admin') {
+          window.location.href = 'admin-dashboard.html';
+        } else {
+          window.location.href = 'customer-dashboard.html';
+        }
+      } else {
+        alert("Please login to book tickets.");
+        window.location.href = 'index.html';
+      }
+    }
+
+    function openSearchModal() {
+      const modal = document.getElementById('searchModal');
+      modal.classList.add('show');
+
+      // Set min date when opening
+      const today = new Date().toISOString().split('T')[0];
+      const dateInput = document.getElementById('public-search-date');
+      if (dateInput) dateInput.min = today;
+    }
+
+    function closeSearchModal() {
+      document.getElementById('searchModal').classList.remove('show');
+      // Clear results on close
+      document.getElementById('public-search-results').innerHTML = '';
+      document.getElementById('public-search-from').value = '';
+      document.getElementById('public-search-to').value = '';
+      document.getElementById('public-search-date').value = '';
+    }
+
+    // Close search modal when clicking outside
+    document.getElementById('searchModal').addEventListener('click', function (e) {
+      if (e.target === this) {
+        closeSearchModal();
+      }
+    });
+
+    function openAuthModal(type) {
+      const modal = document.getElementById('authModal');
+      const modalBody = document.getElementById('authModalBody');
+
+      if (type === 'login') {
+        modalBody.innerHTML = `
+          <h1 class="auth-title">RailEase</h1>
+          
+          <div style="text-align: center; margin-bottom: 10px; padding-bottom: 20px; border-bottom: 1px solid var(--border-color);">
+            <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 15px;">Select Your Role</p>
+            <div style="display: flex; gap: 20px; justify-content: center;">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <input type="radio" id="customer-role-modal" name="role-modal" value="customer" checked>
+                <label for="customer-role-modal" style="cursor: pointer; margin: 0; font-weight: 500;">Customer</label>
+              </div>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <input type="radio" id="admin-role-modal" name="role-modal" value="admin">
+                <label for="admin-role-modal" style="cursor: pointer; margin: 0; font-weight: 500;">Admin</label>
+              </div>
+            </div>
+          </div>
+
+          <h2 class="auth-title" style="font-size: 20px; margin-bottom: 1px;">Login</h2>
+
+          <div id="alert-message-modal" class="alert"></div>
+
+          <form onsubmit="handleLoginModal(event)">
+            <div class="form-group">
+              <label for="login-username-modal">Username</label>
+              <input type="text" id="login-username-modal" placeholder="Enter your username" required>
+              <div class="error-message"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="login-password-modal">Password</label>
+              <input type="password" id="login-password-modal" placeholder="Enter your password" required>
+              <div class="error-message"></div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Login</button>
+          </form>
+
+          <div class="auth-toggle">
+            Don't have an account? <a href="#" onclick="openAuthModal('register'); return false;">Register here</a>
+          </div>
+        `;
+      } else {
+        modalBody.innerHTML = `
+          <h1 class="auth-title">Register</h1>
+
+          <div id="alert-message-register-modal" class="alert"></div>
+
+          <form onsubmit="handleRegisterModal(event)">
+            <div class="form-group">
+              <label for="reg-username-modal">Username</label>
+              <input type="text" id="reg-username-modal" placeholder="Letters only, min 6 chars" required>
+              <div class="error-message"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-password-modal">Password</label>
+              <input type="password" id="reg-password-modal" placeholder="Min 8 chars, special char, number, uppercase" required>
+              <div class="error-message"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-confirm-password-modal">Confirm Password</label>
+              <input type="password" id="reg-confirm-password-modal" placeholder="Confirm password" required>
+              <div class="error-message"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-email-modal">Email</label>
+              <input type="email" id="reg-email-modal" placeholder="example@gmail.com" required>
+              <div class="error-message"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-mobile-modal">Mobile Number</label>
+              <input type="tel" id="reg-mobile-modal" placeholder="10 digit mobile number" maxlength="10" required>
+              <div class="error-message"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-aadhar-modal">Aadhar Number</label>
+              <input type="text" id="reg-aadhar-modal" placeholder="12 digit Aadhar number" maxlength="12" required oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+              <div class="error-message"></div>
+            </div>
+
+            <button type="button" class="btn btn-secondary" onclick="toggleAadharMask()" style="width: auto; margin-bottom: 10px;">Show/Hide Aadhar</button>
+            <button type="submit" class="btn btn-primary">Register</button>
+          </form>
+
+          <div class="auth-toggle">
+            Already have an account? <a href="#" onclick="openAuthModal('login'); return false;">Login here</a>
+          </div>
+        `;
+      }
+
+      modal.classList.add('show');
+    }
+
+    function closeAuthModal() {
+      document.getElementById('authModal').classList.remove('show');
+    }
+
+    // Close modal when clicking outside
+    document.getElementById('authModal').addEventListener('click', function (e) {
+      if (e.target === this) {
+        closeAuthModal();
+      }
+    });
+
+    function handleLoginModal(event) {
+      event.preventDefault();
+      clearAllErrors('authModalBody');
+
+      const username = document.getElementById('login-username-modal').value;
+      const password = document.getElementById('login-password-modal').value;
+      const selectedRole = document.querySelector('input[name="role-modal"]:checked').value;
+
+      // Validate
+      const usernameValidation = Validations.validateLoginUsername(username);
+      if (!usernameValidation.valid) {
+        showFieldError('login-username-modal', usernameValidation.message);
+        return;
+      }
+
+      const passwordValidation = Validations.validateLoginPassword(password);
+      if (!passwordValidation.valid) {
+        showFieldError('login-password-modal', passwordValidation.message);
+        return;
+      }
+
+      // Check if user exists
+      const user = Storage.getUser(username);
+      if (!user) {
+        showAlert('User not found. Please register first.', 'danger', 'alert-message-modal');
+        return;
+      }
+
+      // Check if password is correct
+      if (user.password !== password) {
+        showAlert('Incorrect password.', 'danger', 'alert-message-modal');
+        return;
+      }
+
+      // Check if selected role matches user role
+      if (user.role !== selectedRole) {
+        showAlert(`This account is registered as a ${user.role}. Please select the correct role.`, 'danger', 'alert-message-modal');
+        return;
+      }
+
+      // Login successful
+      Storage.setCurrentUser(user);
+
+      if (user.role === 'admin') {
+        window.location.href = 'admin-dashboard.html';
+      } else {
+        window.location.href = 'customer-dashboard.html';
+      }
+    }
+
+    function handleRegisterModal(event) {
+      event.preventDefault();
+      clearAllErrors('authModalBody');
+
+      const username = document.getElementById('reg-username-modal').value;
+      const password = document.getElementById('reg-password-modal').value;
+      const confirmPassword = document.getElementById('reg-confirm-password-modal').value;
+      const email = document.getElementById('reg-email-modal').value;
+      const mobile = document.getElementById('reg-mobile-modal').value;
+      // Use the stored actual value
+      const aadhar = actualAadharValueModal || document.getElementById('reg-aadhar-modal').value.replace(/\s/g, '').replace(/XXXX/g, '');
+
+      // Validate Username
+      const usernameVal = Validations.validateUsername(username);
+      if (!usernameVal.valid) {
+        showFieldError('reg-username-modal', usernameVal.message);
+        return;
+      }
+
+      // Check if username already exists
+      if (Storage.getUser(username)) {
+        showFieldError('reg-username-modal', 'Username already exists');
+        return;
+      }
+
+      // Validate Password
+      const passwordVal = Validations.validatePassword(password);
+      if (!passwordVal.valid) {
+        showFieldError('reg-password-modal', passwordVal.message);
+        return;
+      }
+
+      // Validate Confirm Password
+      const confirmVal = Validations.validateConfirmPassword(password, confirmPassword);
+      if (!confirmVal.valid) {
+        showFieldError('reg-confirm-password-modal', confirmVal.message);
+        return;
+      }
+
+      // Validate Email
+      const emailVal = Validations.validateEmail(email);
+      if (!emailVal.valid) {
+        showFieldError('reg-email-modal', emailVal.message);
+        return;
+      }
+
+      // Validate Mobile
+      const mobileVal = Validations.validateMobile(mobile);
+      if (!mobileVal.valid) {
+        showFieldError('reg-mobile-modal', mobileVal.message);
+        return;
+      }
+
+      // Validate Aadhar
+      const aadharVal = Validations.validateAadhar(aadhar);
+      if (!aadharVal.valid) {
+        showFieldError('reg-aadhar-modal', aadharVal.message);
+        return;
+      }
+
+      // Create new user (always as customer)
+      const newUser = {
+        userId: generateId('USER'),
+        username: username,
+        password: password,
+        email: email,
+        mobile: mobile,
+        aadhar: aadhar,
+        role: 'customer',
+        registeredDate: new Date().toISOString()
+      };
+
+      Storage.saveUser(newUser);
+      showAlert('Registration successful! Please login.', 'success', 'alert-message-register-modal');
+
+      setTimeout(() => {
+        openAuthModal('login');
+      }, 1500);
+    }
+
+    let aadharMaskedModal = true;
+    let actualAadharValueModal = ''; // Store the actual Aadhaar value
+
+    function toggleAadharMask() {
+      const aadharInput = document.getElementById('reg-aadhar-modal');
+      if (!aadharInput) return;
+
+      aadharMaskedModal = !aadharMaskedModal;
+
+      if (document.activeElement !== aadharInput) {
+        if (aadharMaskedModal) {
+          maskAadharDisplayModal(aadharInput);
+        } else {
+          aadharInput.value = actualAadharValueModal;
+        }
+      } else {
+        if (aadharMaskedModal) {
+          maskAadharDisplayModal(aadharInput);
+        } else {
+          aadharInput.value = actualAadharValueModal;
+        }
+      }
+    }
+
+    function maskAadharDisplayModal(inputElement) {
+      if (!actualAadharValueModal) return;
+
+      if (actualAadharValueModal.length > 4) {
+        const last4 = actualAadharValueModal.slice(-4);
+        inputElement.value = 'XXXXXXXX' + last4;
+      } else {
+        inputElement.value = actualAadharValueModal;
+      }
+    }
+
+    // Mask Aadhaar on input
+    document.addEventListener('input', function (e) {
+      if (e.target.id === 'reg-aadhar-modal') {
+        let value = e.target.value.replace(/XXXX/g, '').replace(/\s+/g, '');
+
+        // Store the actual value
+        actualAadharValueModal = value;
+        // Don't format on input
+      }
+    });
+
+    // Focus/Blur logic for modal
+    document.addEventListener('focusin', function (e) {
+      if (e.target.id === 'reg-aadhar-modal') {
+        e.target.value = actualAadharValueModal;
+      }
+    });
+
+    document.addEventListener('focusout', function (e) {
+      if (e.target.id === 'reg-aadhar-modal') {
+        if (aadharMaskedModal) {
+          maskAadharDisplayModal(e.target);
+        }
+      }
+    });
+  </script>
+</body>
+
+</html>

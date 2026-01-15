@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Dashboard - RailEase</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+  <div class="dashboard-container">
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="navbar-brand">🚂 RailEase</div>
+      <ul class="navbar-menu">
+        <li><a class="active" onclick="navigateTo('home')">Home</a></li>
+        <li><a onclick="navigateTo('train-search')">Search Trains</a></li>
+        <li><a onclick="navigateTo('book-ticket')">Book Ticket</a></li>
+        <li><a onclick="navigateTo('view-tickets')">View Tickets</a></li>
+        <li><a onclick="navigateTo('update-details')">Update Details</a></li>
+        <li><a class="navbar-logout" onclick="handleLogout()">Logout</a></li>
+      </ul>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <div class="dashboard-content">
+      <!-- Home Page -->
+      <div id="home-page" class="page">
+        <h1 class="page-title">Welcome to Your Dashboard</h1>
+
+        <div id="alert-message" class="alert"></div>
+
+        <!-- Aggregate Section -->
+        <!-- <div class="aggregate-grid">
+          <div class="aggregate-box">
+            <div class="aggregate-label">Total Tickets Booked</div>
+            <div class="aggregate-value" id="total-tickets">0</div>
+          </div>
+          <div class="aggregate-box">
+            <div class="aggregate-label">Tickets by First Class</div>
+            <div class="aggregate-value" id="first-class-tickets">0</div>
+          </div>
+          <div class="aggregate-box">
+            <div class="aggregate-label">Tickets by AC Tier 1</div>
+            <div class="aggregate-value" id="ac-tier1-tickets">0</div>
+          </div>
+          <div class="aggregate-box">
+            <div class="aggregate-label">Tickets by AC Tier 2</div>
+            <div class="aggregate-value" id="ac-tier2-tickets">0</div>
+          </div>
+          <div class="aggregate-box">
+            <div class="aggregate-label">Tickets by AC Tier 3</div>
+            <div class="aggregate-value" id="ac-tier3-tickets">0</div>
+          </div>
+        </div> -->
+
+        <!-- Popular Routes -->
+        <div class="card" style="margin-top: 20px;">
+          <div class="card-title">Popular Routes</div>
+          <div id="popular-routes-container"></div>
+        </div>
+
+        <!-- Quick Search Section -->
+        <div class="card " style="margin-top: 20px;">
+          <div class="card-title">Quick Train Search</div>
+          <div class="form-two-column">
+            <div class="form-group" style="position: relative;">
+              <label for="quick-search-from">From</label>
+              <input type="text" id="quick-search-from" placeholder="Enter origin"
+                oninput="showStationSuggestions(this, 'quick-from-suggestions')" autocomplete="off">
+              <div id="quick-from-suggestions" class="station-suggestions"></div>
+            </div>
+            <div class="form-group" style="position: relative;">
+              <label for="quick-search-to">To</label>
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <input type="text" id="quick-search-to" placeholder="Enter destination"
+                  oninput="showStationSuggestions(this, 'quick-to-suggestions')" autocomplete="off" style="flex: 1;">
+                <button type="button" class="btn btn-secondary" onclick="switchQuickSearchStations()"
+                  style="width: auto; padding: 12px 15px; min-width: 50px;" title="Switch Stations">⇅</button>
+              </div>
+              <div id="quick-to-suggestions" class="station-suggestions"></div>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="quickSearchTrains()" style="margin-top: 15px; width: 100%;">
+            Search Trains
+          </button>
+        </div>
+
+        <!-- Recent Bookings -->
+        <div class="card" style="margin-top: 20px;">
+          <div class="card-title">Recent Bookings</div>
+          <div id="recent-bookings-container"></div>
+        </div>
+
+        <!-- Book Ticket Quick Link -->
+        <div class="card " style="margin-top: 20px;">
+          <div class="card-title">Quick Actions</div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button class="btn btn-primary" onclick="navigateTo('book-ticket')">Book a New Ticket</button>
+            <button class="btn btn-secondary" onclick="navigateTo('view-tickets')">View My Tickets</button>
+            <button class="btn btn-secondary" onclick="navigateTo('train-search')">Search Trains</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Book Ticket Page -->
+      <div id="book-ticket-page" class="page" style="display: none;">
+        <h1 class="page-title">Book a Ticket</h1>
+
+        <div id="booking-alert" class="alert"></div>
+
+        <div class="card centered-form-container">
+          <form onsubmit="handleBookTicket(event)">
+            <div class="form-two-column">
+              <div class="form-group">
+                <label for="booking-id">Your ID</label>
+                <input type="text" id="booking-id" readonly>
+                <div class="error-message"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="booking-name">Name</label>
+                <input type="text" id="booking-name" placeholder="Enter your name" required>
+                <div class="error-message"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="booking-mobile">Mobile</label>
+                <input type="tel" id="booking-mobile" placeholder="Mobile number" readonly>
+                <div class="error-message"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="booking-age">Age</label>
+                <input type="number" id="booking-age" placeholder="Enter your age" min="1" max="120" required>
+                <div class="error-message"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="booking-date">Travel Date</label>
+                <input type="date" id="booking-date" required>
+                <div class="error-message"></div>
+              </div>
+
+              <div class="form-group" style="position: relative;">
+                <label for="booking-boarding">From Station</label>
+                <input type="text" id="booking-boarding" placeholder="Enter origin station" required
+                  onchange="filterTrainsByRoute()" oninput="showStationSuggestions(this, 'boarding-suggestions')"
+                  autocomplete="off">
+                <div id="boarding-suggestions" class="station-suggestions"></div>
+                <div class="error-message"></div>
+              </div>
+
+              <div class="form-group" style="position: relative;">
+                <label for="booking-destination">To Station</label>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <input type="text" id="booking-destination" placeholder="Enter destination station" required
+                    onchange="filterTrainsByRoute()" oninput="showStationSuggestions(this, 'destination-suggestions')"
+                    autocomplete="off" style="flex: 1;">
+                  <button type="button" class="btn btn-secondary" onclick="switchStations()"
+                    style="width: auto; padding: 12px 15px; min-width: 50px;" title="Switch Stations">
+                    ⇅
+                  </button>
+                </div>
+                <div id="destination-suggestions" class="station-suggestions"></div>
+                <div class="error-message"></div>
+              </div>
+              <div class="form-group">
+                <label for="booking-train">Available Trains</label>
+                <select id="booking-train" required onchange="updateTrainDetails()">
+                  <option value="">Check the available Trains</option>
+                </select>
+                <div class="error-message"></div>
+              </div>
+              <div class="form-group">
+                <label for="booking-category">Ticket Category</label>
+                <select id="booking-category" required>
+                  <option value="">Select Category</option>
+                  <option value="First Class">First Class</option>
+                  <option value="AC Tier 1">AC Tier 1</option>
+                  <option value="AC Tier 2">AC Tier 2</option>
+                  <option value="AC Tier 3">AC Tier 3</option>
+                  <option value="Tatkal">Tatkal</option>
+                </select>
+                <div class="error-message"></div>
+              </div>
+
+
+
+              <div class="form-group">
+                <label for="booking-quantity">Number of Tickets</label>
+                <input type="number" id="booking-quantity" placeholder="Number of tickets" min="1" max="10" required>
+                <div class="error-message"></div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="margin-top: 20px; width: 100%;">Book Ticket</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Booking Confirmation Page -->
+      <div id="booking-confirmation-page" class="page" style="display: none;">
+        <h1 class="page-title">Booking Confirmation</h1>
+
+        <div class="card centered-form-container">
+          <div class="card-title" style="color: var(--success-color);">✓ Booking Confirmed</div>
+
+          <div style="background-color: var(--tertiary-dark); padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+            <div style="margin-bottom: 15px;">
+              <span style="color: var(--text-secondary); font-size: 14px;">Booking ID</span>
+              <div style="font-size: 20px; font-weight: bold; color: var(--accent-color);" id="confirm-booking-id">
+              </div>
+            </div>
+
+            <div style="margin-bottom: 15px;">
+              <span style="color: var(--text-secondary); font-size: 14px;">Train ID</span>
+              <div style="font-size: 20px; font-weight: bold; color: var(--accent-color);" id="confirm-train-id"></div>
+            </div>
+          </div>
+
+          <div class="ticket-details">
+            <div class="ticket-detail-item">
+              <div class="ticket-detail-label">Passenger Name</div>
+              <div class="ticket-detail-value" id="confirm-name"></div>
+            </div>
+            <div class="ticket-detail-item">
+              <div class="ticket-detail-label">Boarding Station</div>
+              <div class="ticket-detail-value" id="confirm-boarding"></div>
+            </div>
+            <div class="ticket-detail-item">
+              <div class="ticket-detail-label">Destination Station</div>
+              <div class="ticket-detail-value" id="confirm-destination"></div>
+            </div>
+            <div class="ticket-detail-item">
+              <div class="ticket-detail-label">Travel Date</div>
+              <div class="ticket-detail-value" id="confirm-date"></div>
+            </div>
+            <div class="ticket-detail-item">
+              <div class="ticket-detail-label">Number of Tickets</div>
+              <div class="ticket-detail-value" id="confirm-quantity"></div>
+            </div>
+            <div class="ticket-detail-item">
+              <div class="ticket-detail-label">Ticket Category</div>
+              <div class="ticket-detail-value" id="confirm-category"></div>
+            </div>
+          </div>
+
+          <div style="margin-top: 20px;display: flex; justify-content: center;">
+            <button class="btn btn-primary" onclick="navigateTo('view-tickets')" style="margin-right: 10px;">View My
+              Tickets</button>
+            <button class="btn btn-secondary" style="width: 100%;" onclick="navigateTo('book-ticket')">Book Another Ticket</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Train Search and Seat Availability Page -->
+      <div id="train-search-page" class="page" style="display: none;">
+        <h1 class="page-title" >Search Trains</h1>
+<!-- style="padding-left: 30%;" -->
+        <div id="search-alert" class="alert"></div>
+
+        <div class="card centered-form-container">
+          <div class="card-title">Search Trains</div>
+          <form onsubmit="handleTrainSearch(event)">
+            <div class="form-two-column">
+              <div class="form-group" style="position: relative;">
+                <label for="search-origin">From Station</label>
+                <input type="text" id="search-origin" placeholder="Enter origin station" required
+                  oninput="showStationSuggestions(this, 'search-origin-suggestions')" autocomplete="off">
+                <div id="search-origin-suggestions" class="station-suggestions"></div>
+                <div class="error-message"></div>
+              </div>
+
+              <div class="form-group" style="position: relative;">
+                <label for="search-destination">To Station</label>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <input type="text" id="search-destination" placeholder="Enter destination station" required
+                    oninput="showStationSuggestions(this, 'search-destination-suggestions')" autocomplete="off"
+                    style="flex: 1;">
+                  <button type="button" class="btn btn-secondary" onclick="switchSearchStations()"
+                    style="width: auto; padding: 12px 15px; min-width: 50px;" title="Switch Stations">
+                    ⇅
+                  </button>
+                </div>
+                <div id="search-destination-suggestions" class="station-suggestions"></div>
+                <div class="error-message"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="search-date">Travel Date</label>
+                <input type="date" id="search-date" required>
+                <div class="error-message"></div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="margin-top: 20px; width: 100%;">Search Trains</button>
+          </form>
+        </div>
+
+        <div id="search-results-container" style="margin-top: 20px; width: 75%; margin-left: auto; margin-right: auto;">
+        </div>
+      </div>
+
+      <!-- View Tickets Page -->
+      <div id="view-tickets-page" class="page" style="display: none;">
+        <h1 class="page-title">My Tickets</h1>
+
+        <div id="tickets-alert" class="alert"></div>
+
+        <!-- Search and Filter Section -->
+        <div class="card centered-form-container" style="margin-bottom: 20px;">
+          <div class="card-title">Search and Filter Booking History</div>
+          <div class="form-two-column">
+            <div class="form-group">
+              <label for="filter-date">Filter by Date</label>
+              <input type="date" id="filter-date" onchange="applyFilters()">
+            </div>
+
+            <div class="form-group">
+              <label for="filter-train">Filter by Train</label>
+              <select id="filter-train" onchange="applyFilters()">
+                <option value="">All Trains</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="filter-status">Filter by Booking Status</label>
+              <select id="filter-status" onchange="applyFilters()">
+                <option value="">All Status</option>
+                <option value="Confirmed">Confirmed</option>
+                <option value="Cancelled">Cancelled</option>
+                <option value="Pending">Pending</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-top: 15px; display: flex; gap: 10px;">
+            <button class="btn btn-secondary" onclick="resetFilters()">Reset Filters</button>
+          </div>
+        </div>
+
+        <div id="tickets-container" class="centered-form-container"></div>
+      </div>
+
+      <!-- Update Details Page -->
+      <div id="update-details-page" class="page" style="display: none;">
+        <h1 class="page-title">Update My Details</h1>
+
+        <div id="update-alert" class="alert"></div>
+
+        <div class="card centered-form-container">
+          <form onsubmit="handleUpdateDetails(event)">
+            <div class="form-two-column">
+              <div class="form-group">
+                <label for="update-email">Email</label>
+                <input type="email" id="update-email" placeholder="Update email" required>
+                <div class="error-message"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="update-mobile">Mobile Number</label>
+                <input type="tel" id="update-mobile" placeholder="Update mobile" maxlength="10" required>
+                <div class="error-message"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="update-address">Address</label>
+                <textarea id="update-address" placeholder="Update address" rows="3"></textarea>
+                <div class="error-message"></div>
+              </div>
+            </div>
+
+            <div style="margin-top: 20px; display:flex; align-items:center; gap:12px;">
+              <input type="checkbox" id="toggle-change-password" onchange="toggleChangePassword()">
+              <label for="toggle-change-password" style="margin:0;">Change Password</label>
+            </div>
+
+            <div id="change-password-card" class="card" style="margin-top: 12px; display: none;">
+              <div class="card-title">Change Password</div>
+
+              <div class="form-two-column">
+                <div class="form-group">
+                  <label for="current-password">Current Password</label>
+                  <input type="password" id="current-password" placeholder="Enter current password">
+                  <div class="error-message"></div>
+                </div>
+
+                <div class="form-group">
+                  <label for="new-password">New Password</label>
+                  <input type="password" id="new-password" placeholder="Enter new password">
+                  <div class="error-message"></div>
+                </div>
+
+                <div class="form-group">
+                  <label for="confirm-new-password">Confirm New Password</label>
+                  <input type="password" id="confirm-new-password" placeholder="Confirm new password">
+                  <div class="error-message"></div>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="margin-top: 20px; width: 100%;">Update Details</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cancel Ticket Modal -->
+  <div id="cancelModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">Cancel Ticket</div>
+      <div class="modal-body">
+        <p>Are you sure you want to cancel this ticket?</p>
+        <p style="color: var(--text-secondary); font-size: 12px; margin-top: 10px;">This action cannot be undone.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeCancelModal()">No, Keep Ticket</button>
+        <button class="btn btn-danger" onclick="confirmCancelTicket()">Yes, Cancel Ticket</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2026 RailEase. All rights reserved. | Designed & Developed with care.</p>
+  </footer>
+
+  <script src="js/validation.js"></script>
+  <script src="js/customer.js"></script>
+</body>
+
+</html>

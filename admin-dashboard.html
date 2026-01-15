@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - RailEase</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+  <div class="dashboard-container">
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="navbar-brand">🚂 RailEase Admin</div>
+      <ul class="navbar-menu">
+        <li><a class="active" onclick="navigateToAdmin('home')">Home</a></li>
+        <li><a onclick="navigateToAdmin('register-train')">Register Train</a></li>
+        <li><a onclick="navigateToAdmin('admin-profile')">Profile</a></li>
+        <li><a class="navbar-logout" onclick="handleAdminLogout()">Logout</a></li>
+      </ul>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <div class="dashboard-content">
+      <!-- Home Page -->
+      <div id="admin-home-page" class="page">
+        <h1 class="page-title">Admin Dashboard</h1>
+
+        <div id="admin-alert" class="alert"></div>
+
+        <!-- Aggregate Section -->
+        <div class="aggregate-grid">
+          <div class="aggregate-box">
+            <div class="aggregate-label">Total Users</div>
+            <div class="aggregate-value" id="total-users">0</div>
+            <div style="font-size: 12px; color: var(--text-secondary); margin-top: 5px;" id="users-change">+0 today
+            </div>
+          </div>
+          <div class="aggregate-box">
+            <div class="aggregate-label">Total Tickets Booked</div>
+            <div class="aggregate-value" id="total-admin-tickets">0</div>
+            <div style="font-size: 12px; color: var(--text-secondary); margin-top: 5px;" id="tickets-change">+0 today
+            </div>
+          </div>
+          <div class="aggregate-box">
+            <div class="aggregate-label">Total Trains</div>
+            <div class="aggregate-value" id="total-trains">0</div>
+            <div style="font-size: 12px; color: var(--text-secondary); margin-top: 5px;">Active routes</div>
+          </div>
+          <div class="aggregate-box">
+            <div class="aggregate-label">Total Revenue</div>
+            <div class="aggregate-value" id="total-revenue">₹0</div>
+            <div style="font-size: 12px; color: var(--text-secondary); margin-top: 5px;" id="revenue-change">+₹0 today
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Stats Row -->
+        <div class="aggregate-grid" style="margin-top: 20px;">
+          <div class="aggregate-box">
+            <div class="aggregate-label">Active Bookings</div>
+            <div class="aggregate-value" id="active-bookings">0</div>
+          </div>
+          <div class="aggregate-box">
+            <div class="aggregate-label">Cancelled Tickets</div>
+            <div class="aggregate-value" id="cancelled-tickets">0</div>
+          </div>
+          <div class="aggregate-box">
+            <div class="aggregate-label">Most Popular Route</div>
+            <div class="aggregate-value" id="popular-route" style="font-size: 18px;">-</div>
+          </div>
+          <div class="aggregate-box">
+            <div class="aggregate-label">Avg. Seats/Train</div>
+            <div class="aggregate-value" id="avg-seats">0</div>
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="card" style="margin-top: 20px;">
+          <div class="card-title">Recent Activity</div>
+          <div id="recent-activity-container"></div>
+        </div>
+
+        <!-- Popular Trains -->
+        <div class="card" style="margin-top: 20px;">
+          <div class="card-title">Most Booked Trains</div>
+          <div id="popular-trains-container"></div>
+        </div>
+
+        <!-- Customers Table -->
+        <div class="card">
+          <div class="card-title">Registered Customers</div>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Mobile</th>
+                  <th>Email</th>
+                  <th>Tickets Booked</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="customers-table-body">
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Register Train Page -->
+      <div id="register-train-page" class="page" style="display: none;">
+        <h1 class="page-title">Register a New Train</h1>
+
+        <div id="train-alert" class="alert"></div>
+
+        <div class="card">
+          <form onsubmit="handleRegisterTrain(event)">
+            <div class="form-two-column">
+              <div class="form-group">
+                <label for="train-name">Train Name</label>
+                <input type="text" id="train-name" placeholder="Enter train name" required>
+                <div class="error-message"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="train-seats">Number of Seats</label>
+                <input type="number" id="train-seats" placeholder="Total seats" min="50" required>
+                <div class="error-message"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="train-from">From (Boarding Station)</label>
+                <input type="text" id="train-from" placeholder="Starting station" required>
+                <div class="error-message"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="train-to">To (Destination Station)</label>
+                <input type="text" id="train-to" placeholder="Destination station" required>
+                <div class="error-message"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="train-owner">Ownership</label>
+                <input type="text" id="train-owner" placeholder="Train owner/company" required>
+                <div class="error-message"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="train-first-class">First Class Seats</label>
+                <input type="number" id="train-first-class" placeholder="First class seats" min="0" value="0" required>
+                <div class="error-message"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="train-ac-tier1">AC Tier 1 Seats</label>
+                <input type="number" id="train-ac-tier1" placeholder="AC Tier 1 seats" min="0" value="0" required>
+                <div class="error-message"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="train-ac-tier2">AC Tier 2 Seats</label>
+                <input type="number" id="train-ac-tier2" placeholder="AC Tier 2 seats" min="0" value="0" required>
+                <div class="error-message"></div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="margin-top: 20px; width: 100%;">Register Train</button>
+          </form>
+        </div>
+
+        <!-- Registered Trains Table -->
+        <div class="card" style="margin-top: 30px;">
+          <div class="card-title">Registered Trains</div>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Train ID</th>
+                  <th>Name</th>
+                  <th>From</th>
+                  <th>To</th>
+                  <th>Total Seats</th>
+                  <th>Owner</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="trains-table-body">
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin Profile Page -->
+      <div id="admin-profile-page" class="page" style="display: none;">
+        <h1 class="page-title">Admin Profile</h1>
+
+        <div id="profile-alert" class="alert"></div>
+
+        <div class="card">
+          <form onsubmit="handleAdminProfileUpdate(event)">
+            <div class="form-two-column">
+              <div class="form-group">
+                <label for="admin-username">Username</label>
+                <input type="text" id="admin-username" placeholder="Username" required>
+                <div class="error-message"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="admin-email">Email</label>
+                <input type="email" id="admin-email" placeholder="Email address" required>
+                <div class="error-message"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="admin-mobile">Mobile Number</label>
+                <input type="tel" id="admin-mobile" placeholder="Mobile number" maxlength="10" required>
+                <div class="error-message"></div>
+              </div>
+            </div>
+
+            <div style="margin-top: 20px; display:flex; align-items:center; gap:12px;">
+              <input type="checkbox" id="admin-toggle-change-password" onchange="toggleAdminChangePassword()">
+              <label for="admin-toggle-change-password" style="margin:0;">Change Password</label>
+            </div>
+
+            <div id="admin-change-password-card" class="card" style="margin-top: 12px; display: none;">
+              <div class="card-title">Change Password</div>
+
+              <div class="form-two-column">
+                <div class="form-group">
+                  <label for="admin-current-password">Current Password</label>
+                  <input type="password" id="admin-current-password" placeholder="Enter current password">
+                  <div class="error-message"></div>
+                </div>
+
+                <div class="form-group">
+                  <label for="admin-new-password">New Password</label>
+                  <input type="password" id="admin-new-password" placeholder="Enter new password">
+                  <div class="error-message"></div>
+                </div>
+
+                <div class="form-group">
+                  <label for="admin-confirm-password">Confirm Password</label>
+                  <input type="password" id="admin-confirm-password" placeholder="Confirm new password">
+                  <div class="error-message"></div>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="margin-top: 20px; width: 100%;">Update Profile</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="deleteModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">Confirm Delete</div>
+      <div class="modal-body">
+        <p id="delete-message"></p>
+        <p style="color: var(--text-secondary); font-size: 12px; margin-top: 10px;">This action cannot be undone.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeDeleteModal()">Cancel</button>
+        <button class="btn btn-danger" onclick="confirmDelete()">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/validation.js"></script>
+  <script src="js/admin.js"></script>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2026 RailEase. All rights reserved. | Designed & Developed with care.</p>
+  </footer>
+</body>
+
+</html>
